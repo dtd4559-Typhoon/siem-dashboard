@@ -52,6 +52,6 @@ This small batch exercise has no live collection, persistent case database or au
 
 ## Project notes
 
-Part of a three-lab security operations study. The project idea comes from [CarterPerez-dev’s Cybersecurity Projects](https://github.com/CarterPerez-dev/Cybersecurity-Projects#projects). This implementation, its synthetic evidence and its tests were developed with OpenAI Codex. No upstream source code or production records are included.
+Part of a three-lab security operations study. The project idea comes from [CarterPerez-dev’s Cybersecurity Projects](https://github.com/CarterPerez-dev/Cybersecurity-Projects#projects). No upstream source code or production records are included.
 
 [SSH detection](https://github.com/dtd4559-Typhoon/ssh-brute-force-detector) · [Packet analysis](https://github.com/dtd4559-Typhoon/network-traffic-analyzer) · [SIEM dashboard](https://github.com/dtd4559-Typhoon/siem-dashboard)
