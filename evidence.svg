@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 258" role="img" aria-labelledby="title desc">
+<title id="title">SSH-008, last failed password to successful authentication</title>
+<desc id="desc">At 09:14:03 the fifth failure triggers an alert. Sixteen seconds later frame 31 starts a TCP connection on source port 54106. Line 9 records a successful authentication two seconds after that.</desc>
+<rect width="970" height="258" rx="14" fill="#112e39"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#f4fafb">
+<text x="32" y="36" fill="#84e3cc" font-size="14" font-weight="bold" letter-spacing="1.7">SSH-008   /   JUMP-01</text>
+<text x="938" y="36" text-anchor="end" fill="#c2d7df" font-size="15">14 OCT 2026   ·   UTC</text>
+<path d="M40 114H924" stroke="#748f9b" stroke-width="2"/>
+<path d="M40 106V122 M360 106V122 M680 106V122" stroke="#132e39" stroke-width="18"/>
+<circle cx="40" cy="114" r="7" fill="#ff9881"/><circle cx="360" cy="114" r="7" fill="#84beff"/><circle cx="680" cy="114" r="7" fill="#68e4b8"/>
+<g font-size="22" font-weight="bold">
+<text x="32" y="87">09:14:03</text><text x="352" y="87">09:14:19</text><text x="672" y="87">09:14:21</text>
+</g>
+<g font-size="16" fill="#bfd5dc">
+<text x="202" y="101">+16 s</text><text x="522" y="101">+2 s</text></g>
+<g font-size="20" font-weight="bold">
+<text x="32" y="157" fill="#ffad96">Fifth failure</text>
+<text x="352" y="157" fill="#9dcaff">New TCP connection</text>
+<text x="672" y="157" fill="#82eac7">Password accepted</text>
+</g>
+<g font-size="16" fill="#d9e6ea">
+<text x="32" y="188">Auth log · line 8</text><text x="32" y="215">Threshold met for deploy</text>
+<text x="352" y="188">PCAP · frame 31</text><text x="352" y="215">Source port 54106 to TCP 22</text>
+<text x="672" y="188">Auth log · line 9</text><text x="672" y="215">Verify the change record</text>
+</g></g></svg>

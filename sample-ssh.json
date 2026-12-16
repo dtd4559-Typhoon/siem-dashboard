@@ -1,0 +1,189 @@
+{
+  "schema": "ssh.v1",
+  "sha256": "a04975d131ac7eebbfe568f92daa342d87a2625fc3434aa459cec7193002032e",
+  "lines": 15,
+  "ignored": 2,
+  "rejected_lines": [],
+  "rule": {
+    "threshold": 5,
+    "window_seconds": 300,
+    "syslog_year": 2026
+  },
+  "events": [
+    {
+      "line": 1,
+      "time": "2026-10-14T09:11:03+00:00",
+      "host": "jump-01",
+      "user": "lina",
+      "src": "192.0.2.18",
+      "port": 50331,
+      "result": "failed",
+      "method": "password",
+      "invalid_user": false
+    },
+    {
+      "line": 2,
+      "time": "2026-10-14T09:11:19+00:00",
+      "host": "jump-01",
+      "user": "lina",
+      "src": "192.0.2.18",
+      "port": 50332,
+      "result": "accepted",
+      "method": "publickey",
+      "invalid_user": false
+    },
+    {
+      "line": 4,
+      "time": "2026-10-14T09:12:08+00:00",
+      "host": "jump-01",
+      "user": "deploy",
+      "src": "203.0.113.42",
+      "port": 54101,
+      "result": "failed",
+      "method": "password",
+      "invalid_user": false
+    },
+    {
+      "line": 5,
+      "time": "2026-10-14T09:12:41+00:00",
+      "host": "jump-01",
+      "user": "deploy",
+      "src": "203.0.113.42",
+      "port": 54102,
+      "result": "failed",
+      "method": "password",
+      "invalid_user": false
+    },
+    {
+      "line": 6,
+      "time": "2026-10-14T09:13:19+00:00",
+      "host": "jump-01",
+      "user": "deploy",
+      "src": "203.0.113.42",
+      "port": 54103,
+      "result": "failed",
+      "method": "password",
+      "invalid_user": false
+    },
+    {
+      "line": 7,
+      "time": "2026-10-14T09:13:54+00:00",
+      "host": "jump-01",
+      "user": "deploy",
+      "src": "203.0.113.42",
+      "port": 54104,
+      "result": "failed",
+      "method": "password",
+      "invalid_user": false
+    },
+    {
+      "line": 8,
+      "time": "2026-10-14T09:14:03+00:00",
+      "host": "jump-01",
+      "user": "deploy",
+      "src": "203.0.113.42",
+      "port": 54105,
+      "result": "failed",
+      "method": "password",
+      "invalid_user": false
+    },
+    {
+      "line": 9,
+      "time": "2026-10-14T09:14:21+00:00",
+      "host": "jump-01",
+      "user": "deploy",
+      "src": "203.0.113.42",
+      "port": 54106,
+      "result": "accepted",
+      "method": "password",
+      "invalid_user": false
+    },
+    {
+      "line": 11,
+      "time": "2026-10-14T09:16:31+00:00",
+      "host": "files-02",
+      "user": "backup",
+      "src": "198.51.100.77",
+      "port": 62100,
+      "result": "failed",
+      "method": "password",
+      "invalid_user": true
+    },
+    {
+      "line": 12,
+      "time": "2026-10-14T09:16:48+00:00",
+      "host": "files-02",
+      "user": "backup",
+      "src": "198.51.100.77",
+      "port": 62101,
+      "result": "failed",
+      "method": "password",
+      "invalid_user": true
+    },
+    {
+      "line": 13,
+      "time": "2026-10-14T09:17:04+00:00",
+      "host": "files-02",
+      "user": "backup",
+      "src": "198.51.100.77",
+      "port": 62102,
+      "result": "failed",
+      "method": "password",
+      "invalid_user": true
+    },
+    {
+      "line": 14,
+      "time": "2026-10-14T09:17:20+00:00",
+      "host": "files-02",
+      "user": "backup",
+      "src": "198.51.100.77",
+      "port": 62103,
+      "result": "failed",
+      "method": "password",
+      "invalid_user": true
+    },
+    {
+      "line": 15,
+      "time": "2026-10-14T09:17:54+00:00",
+      "host": "files-02",
+      "user": "backup",
+      "src": "198.51.100.77",
+      "port": 62104,
+      "result": "failed",
+      "method": "password",
+      "invalid_user": true
+    }
+  ],
+  "alerts": [
+    {
+      "host": "jump-01",
+      "src": "203.0.113.42",
+      "user": "deploy",
+      "trigger_line": 8,
+      "priority": "high",
+      "failure_lines": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "accepted_line": 9
+    },
+    {
+      "host": "files-02",
+      "src": "198.51.100.77",
+      "user": "backup",
+      "trigger_line": 15,
+      "priority": "medium",
+      "failure_lines": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "accepted_line": null
+    }
+  ]
+}

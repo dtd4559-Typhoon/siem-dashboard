@@ -1,0 +1,184 @@
+{
+  "schema": "traffic.v1",
+  "sha256": "f96be495e5dc3e22c990d26a0a5f67e40ee5c499c2bae834324c81d61cb97f35",
+  "frames": 37,
+  "selected": 37,
+  "skipped": {},
+  "filters": {
+    "host": null,
+    "protocol": null
+  },
+  "protocols": {
+    "TCP": 33,
+    "UDP": 2,
+    "ICMP": 2
+  },
+  "hosts": {
+    "203.0.113.42": {
+      "sent": 18,
+      "received": 12
+    },
+    "10.20.0.15": {
+      "sent": 12,
+      "received": 18
+    },
+    "10.20.0.31": {
+      "sent": 4,
+      "received": 3
+    },
+    "10.20.0.53": {
+      "sent": 2,
+      "received": 2
+    },
+    "192.0.2.80": {
+      "sent": 1,
+      "received": 2
+    }
+  },
+  "flows": [
+    {
+      "src": "203.0.113.42",
+      "dst": "10.20.0.15",
+      "protocol": "TCP",
+      "sport": 54101,
+      "dport": 22,
+      "initial_syn": true,
+      "ssh_banner": true,
+      "first": "2026-10-14T09:12:06.000000+00:00",
+      "last": "2026-10-14T09:12:06.108000+00:00",
+      "first_frame": 1,
+      "packets": 5,
+      "return_packets": 2,
+      "wire_bytes": 313,
+      "banner_frame": 4
+    },
+    {
+      "src": "203.0.113.42",
+      "dst": "10.20.0.15",
+      "protocol": "TCP",
+      "sport": 54102,
+      "dport": 22,
+      "initial_syn": true,
+      "ssh_banner": true,
+      "first": "2026-10-14T09:12:39.000000+00:00",
+      "last": "2026-10-14T09:12:39.108000+00:00",
+      "first_frame": 6,
+      "packets": 5,
+      "return_packets": 2,
+      "wire_bytes": 313,
+      "banner_frame": 9
+    },
+    {
+      "src": "203.0.113.42",
+      "dst": "10.20.0.15",
+      "protocol": "TCP",
+      "sport": 54103,
+      "dport": 22,
+      "initial_syn": true,
+      "ssh_banner": true,
+      "first": "2026-10-14T09:13:17.000000+00:00",
+      "last": "2026-10-14T09:13:17.108000+00:00",
+      "first_frame": 11,
+      "packets": 5,
+      "return_packets": 2,
+      "wire_bytes": 313,
+      "banner_frame": 14
+    },
+    {
+      "src": "10.20.0.31",
+      "dst": "10.20.0.53",
+      "protocol": "UDP",
+      "sport": 51123,
+      "dport": 53,
+      "initial_syn": false,
+      "ssh_banner": false,
+      "first": "2026-10-14T09:13:20.000000+00:00",
+      "last": "2026-10-14T09:13:20.035000+00:00",
+      "first_frame": 16,
+      "packets": 2,
+      "return_packets": 1,
+      "wire_bytes": 164,
+      "banner_frame": null
+    },
+    {
+      "src": "10.20.0.31",
+      "dst": "192.0.2.80",
+      "protocol": "TCP",
+      "sport": 51124,
+      "dport": 443,
+      "initial_syn": true,
+      "ssh_banner": false,
+      "first": "2026-10-14T09:13:21.000000+00:00",
+      "last": "2026-10-14T09:13:21.054000+00:00",
+      "first_frame": 18,
+      "packets": 3,
+      "return_packets": 1,
+      "wire_bytes": 180,
+      "banner_frame": null
+    },
+    {
+      "src": "203.0.113.42",
+      "dst": "10.20.0.15",
+      "protocol": "TCP",
+      "sport": 54104,
+      "dport": 22,
+      "initial_syn": true,
+      "ssh_banner": true,
+      "first": "2026-10-14T09:13:52.000000+00:00",
+      "last": "2026-10-14T09:13:52.108000+00:00",
+      "first_frame": 21,
+      "packets": 5,
+      "return_packets": 2,
+      "wire_bytes": 313,
+      "banner_frame": 24
+    },
+    {
+      "src": "203.0.113.42",
+      "dst": "10.20.0.15",
+      "protocol": "TCP",
+      "sport": 54105,
+      "dport": 22,
+      "initial_syn": true,
+      "ssh_banner": true,
+      "first": "2026-10-14T09:14:01.000000+00:00",
+      "last": "2026-10-14T09:14:01.108000+00:00",
+      "first_frame": 26,
+      "packets": 5,
+      "return_packets": 2,
+      "wire_bytes": 313,
+      "banner_frame": 29
+    },
+    {
+      "src": "203.0.113.42",
+      "dst": "10.20.0.15",
+      "protocol": "TCP",
+      "sport": 54106,
+      "dport": 22,
+      "initial_syn": true,
+      "ssh_banner": true,
+      "first": "2026-10-14T09:14:19.000000+00:00",
+      "last": "2026-10-14T09:14:19.108000+00:00",
+      "first_frame": 31,
+      "packets": 5,
+      "return_packets": 2,
+      "wire_bytes": 313,
+      "banner_frame": 34
+    },
+    {
+      "src": "10.20.0.31",
+      "dst": "10.20.0.53",
+      "protocol": "ICMP",
+      "sport": null,
+      "dport": null,
+      "initial_syn": false,
+      "ssh_banner": false,
+      "first": "2026-10-14T09:14:59.000000+00:00",
+      "last": "2026-10-14T09:14:59.017000+00:00",
+      "first_frame": 36,
+      "packets": 2,
+      "return_packets": 1,
+      "wire_bytes": 120,
+      "banner_frame": null
+    }
+  ]
+}

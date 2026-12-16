@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Incident review · SIEM dashboard</title>
+<style>
+:root{font:15px/1.45 "Segoe UI",Arial,sans-serif;color:#182d38;background:#f3f6f7;--line:#d8e1e5;--muted:#526873;--green:#006a5c;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #c8d5da;border-radius:6px;padding:9px 12px}
+button,select{cursor:pointer}
+button:hover{border-color:var(--green);background:#f0faf7}
+:focus-visible{outline:3px solid #36a8ce;outline-offset:2px}
+header{background:#102b36;color:#fff}
+.wrap{width:min(1240px,94%);margin:auto}
+.bar,.row,.headline,.actions,.meta{display:flex;align-items:center;gap:12px}
+.bar,.headline,.meta{justify-content:space-between}
+.bar{height:62px}
+.bar b{font-size:17px;letter-spacing:-.3px}
+.bar span{font:12px var(--mono);color:#a4d4cf;letter-spacing:1px}
+.logo{height:29px;width:31px}
+.headline{margin:24px 0 20px}
+h1{font-size:29px;letter-spacing:-1px}
+h2{font-size:20px;letter-spacing:-.4px}
+h3{font-size:16px}
+small,.dim{color:var(--muted);font-size:13px}
+code,time,.number,.caseid{font:14px var(--mono);font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start;gap:20px}
+.panel{border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 4px #09283b05}
+.panel+.panel{margin-top:16px}
+.pad{padding:18px 20px}
+.meta{gap:10px;flex-wrap:wrap}
+.search{width:100%;margin:14px 0 10px}
+#priority{width:100%;font-size:14px}
+.case{display:block;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;width:100%;padding:16px 20px;overflow-wrap:anywhere}
+.case[aria-pressed=true]{background:#edf8f5;box-shadow:inset 4px 0 #007765}
+.case strong{display:block;font-size:17px;margin:9px 0 2px}
+.case small{display:block;margin-top:8px}
+.tag,.badge{font-size:12px;font-weight:650;padding:3px 9px;border-radius:5px;display:inline-block}
+.high,.failed{color:#a32d24;background:#ffebe6}
+.medium{color:#895003;background:#fff1d2}
+.accepted{color:#056050;background:#d9f5ea}
+.network{color:#28578f;background:#e9f1fe}
+#inputs .meta{margin-top:12px}
+.detail{padding:21px 24px 18px}
+.detail h2{font-size:24px;overflow-wrap:anywhere;margin:8px 0 2px}
+.lead{color:#405661;margin-top:10px;max-width:74ch}
+.primary,.primary:hover{background:#00695d;border-color:#00695d;color:white;font-weight:600}
+.primary:hover{background:#005246}
+#metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:#fbfcfd}
+.metric{padding:13px 24px}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric b{display:block;font:600 23px "Segoe UI",Arial,sans-serif}
+#switch{display:flex;gap:3px;flex-wrap:wrap;background:#eff3f5;padding:3px;border-radius:7px}
+#switch button{border:1px solid transparent;font-size:13px;padding:4px 10px;background:transparent;color:#48606b}
+#switch [aria-pressed=true]{background:white;border-color:#cfdce0;color:#102b36;font-weight:600}
+#timeline{list-style:none;margin:0;padding:0}
+.event{display:grid;grid-template-columns:78px 20px 88px minmax(120px,1fr) auto;align-items:center;gap:10px;border-top:1px solid #e8edef;min-height:43px;padding:6px 22px;font-size:14px}
+.event time{font-size:13px}
+.event .badge{text-align:center}
+.dot{display:block;position:relative;height:100%;align-self:stretch;background:linear-gradient(#d8e3e6,#d8e3e6) center / 1px 160% no-repeat}
+.dot:before{content:"";position:absolute;top:calc(50% - 4px);left:6px;width:8px;height:8px;background:currentColor;border-radius:50%}
+.event code{font-size:12px;color:#506871}
+.flag{color:#9a390d;font-weight:600}
+#sourceNote{padding:12px 22px;background:#fafbfc;border-top:1px solid var(--line)}
+#empty{padding:35px;text-align:center}
+footer{padding:22px 0 36px}
+details{overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:10px}
+dialog{width:min(540px,95%);padding:24px;border:1px solid var(--line);border-radius:14px;color:inherit}
+dialog::backdrop{background:#06182485}
+label{display:block;margin:13px 0 6px;font-size:14px;font-weight:600}
+dialog textarea,dialog select{width:100%}
+dialog textarea{min-height:110px;resize:vertical}
+.actions{justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+#guidance{margin:14px 0;background:#edf8f5;padding:12px;border-radius:6px}
+[hidden]{display:none!important}
+@media(max-width:890px){.layout{grid-template-columns:1fr}.bar span{font-size:11px}#inputs{display:none}#queue{display:grid;grid-template-columns:1fr 1fr}.case{border-right:1px solid var(--line)}.headline{flex-wrap:wrap}.event{padding:8px 15px}.wrap{width:94%}}
+@media(max-width:610px){.event{grid-template-columns:68px 80px 1fr;gap:6px 9px;font-size:13px}.dot{display:none}.event .description{grid-column:1/-1;grid-row:2}.event code{text-align:right}.metric{padding:10px 14px}.metric small{font-size:12px}.headline{margin:15px 0}.headline .dim{display:none}.case{padding:12px}.case strong{font-size:15px}.bar span{display:none}.pad,.detail{padding:15px}.bar{height:50px}.detail h2{font-size:21px}#queue{grid-template-columns:1fr}.metric b{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="row">
+<svg class="logo" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#64e0bb" stroke-width="3" stroke-linecap="round"><path d="M3 16h6l4-11 6 22 4-11h6"/></svg>
+<b>Security operations</b></div><span>SIEM DASHBOARD &nbsp; / &nbsp; OFFLINE LAB</span></div></header>
+<main class="wrap">
+<div class="headline"><h1>Incident review</h1><div id="overview" class="dim"></div></div>
+<div class="layout">
+<aside>
+<section class="panel">
+<div class="pad"><div class="meta"><h2>Alert queue</h2><span class="caseid" id="total"></span></div>
+<input class="search" type="search" id="search" aria-label="Find an incident" placeholder="Search account, host or IP">
+<select id="priority" aria-label="Filter by priority"><option value="">All priorities</option><option value="high">High only</option><option value="medium">Medium only</option></select>
+</div>
+<div id="queue" aria-live="polite"></div></section>
+<section class="panel pad" id="inputs"><h3>Evidence sources</h3><div id="sources"></div></section>
+</aside>
+<article id="review">
+<section class="panel"><div class="detail">
+<div class="meta"><div class="row"><span id="severity"></span><span class="caseid" id="case"></span><span id="decision" class="dim"></span></div>
+<button class="primary" id="reviewBtn">Review decision</button></div>
+<h2 id="caseTitle"></h2><code id="route"></code>
+<p class="lead" id="finding"></p></div><div id="metrics"></div></section>
+<section class="panel">
+<div class="meta pad"><div><h2>Incident timeline</h2><small id="date"></small></div>
+<div id="switch" role="group" aria-label="Timeline source">
+<button data-filter="all" aria-pressed="true">All events</button>
+<button data-filter="auth" aria-pressed="false">Auth log</button>
+<button data-filter="network" aria-pressed="false">Network</button>
+</div></div>
+<ol id="timeline"></ol><p class="dim" id="sourceNote"></p>
+</section>
+</article>
+<div class="panel" id="empty" hidden>No matching incidents. Check the filters or the input report.</div>
+</div>
+<footer class="dim"><details><summary>Correlation rule and evidence fingerprints</summary><div id="provenance"></div></details></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+<div class="meta"><h2 id="modalTitle">Analyst decision</h2><button id="close" aria-label="Close dialog">Close</button></div>
+<p id="guidance"></p>
+<form id="handoff">
+<label for="verdict">Disposition</label>
+<select id="verdict" required><option value="">Choose a decision</option><option>Escalate</option><option>Monitor</option><option>Close as expected activity</option></select>
+<label for="notes">Evidence, uncertainty and next check</label>
+<textarea id="notes" maxlength="3000" required placeholder="Cite a line or frame and explain what you would verify."></textarea>
+<p class="dim">Decisions last until you reload. Export a JSON copy to keep your notes. No ticket is sent.</p>
+<div class="actions"><button id="save">Save decision</button><button class="primary" id="export">Save and export</button></div>
+</form></dialog>
+<script id="data" type="application/json">{"schema": "incidents.v1", "cases": [{"id": "SSH-008", "priority": "high", "host": "jump-01", "user": "deploy", "src": "203.0.113.42", "target": "10.20.0.15", "trigger": 8, "failures": 5, "accepted": 9, "lag": 18.0, "matches": 6, "timeline": [{"type": "network", "time": "2026-10-14T09:12:06+00:00", "ref": 1, "port": 54101, "banner": 4, "packets": 5}, {"type": "failed", "time": "2026-10-14T09:12:08+00:00", "ref": 4, "port": 54101, "method": "password", "invalid": false, "trigger": false}, {"type": "network", "time": "2026-10-14T09:12:39+00:00", "ref": 6, "port": 54102, "banner": 9, "packets": 5}, {"type": "failed", "time": "2026-10-14T09:12:41+00:00", "ref": 5, "port": 54102, "method": "password", "invalid": false, "trigger": false}, {"type": "network", "time": "2026-10-14T09:13:17+00:00", "ref": 11, "port": 54103, "banner": 14, "packets": 5}, {"type": "failed", "time": "2026-10-14T09:13:19+00:00", "ref": 6, "port": 54103, "method": "password", "invalid": false, "trigger": false}, {"type": "network", "time": "2026-10-14T09:13:52+00:00", "ref": 21, "port": 54104, "banner": 24, "packets": 5}, {"type": "failed", "time": "2026-10-14T09:13:54+00:00", "ref": 7, "port": 54104, "method": "password", "invalid": false, "trigger": false}, {"type": "network", "time": "2026-10-14T09:14:01+00:00", "ref": 26, "port": 54105, "banner": 29, "packets": 5}, {"type": "failed", "time": "2026-10-14T09:14:03+00:00", "ref": 8, "port": 54105, "method": "password", "invalid": false, "trigger": true}, {"type": "network", "time": "2026-10-14T09:14:19+00:00", "ref": 31, "port": 54106, "banner": 34, "packets": 5}, {"type": "accepted", "time": "2026-10-14T09:14:21+00:00", "ref": 9, "port": 54106, "method": "password", "invalid": false, "trigger": false}], "after_capture": false}, {"id": "SSH-015", "priority": "medium", "host": "files-02", "user": "backup", "src": "198.51.100.77", "target": "10.20.0.22", "trigger": 15, "failures": 5, "accepted": null, "lag": null, "matches": 0, "timeline": [{"type": "failed", "time": "2026-10-14T09:16:31+00:00", "ref": 11, "port": 62100, "method": "password", "invalid": true, "trigger": false}, {"type": "failed", "time": "2026-10-14T09:16:48+00:00", "ref": 12, "port": 62101, "method": "password", "invalid": true, "trigger": false}, {"type": "failed", "time": "2026-10-14T09:17:04+00:00", "ref": 13, "port": 62102, "method": "password", "invalid": true, "trigger": false}, {"type": "failed", "time": "2026-10-14T09:17:20+00:00", "ref": 14, "port": 62103, "method": "password", "invalid": true, "trigger": false}, {"type": "failed", "time": "2026-10-14T09:17:54+00:00", "ref": 15, "port": 62104, "method": "password", "invalid": true, "trigger": true}], "after_capture": true}], "auth_count": 13, "flow_count": 9, "frame_count": 37, "hashes": {"auth": "a04975d131ac7eebbfe568f92daa342d87a2625fc3434aa459cec7193002032e", "capture": "f96be495e5dc3e22c990d26a0a5f67e40ee5c499c2bae834324c81d61cb97f35"}, "last_packet": "2026-10-14T09:14:59.017000+00:00", "rule": {"threshold": 5, "window_seconds": 300, "syslog_year": 2026}, "lookback": 15, "filters": {"host": null, "protocol": null}, "rejected_lines": [], "skipped_frames": {}}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const report = JSON.parse($("data").textContent);
+const decisions = new Map();
+let selected = report.cases[0], source = "all";
+
+function node(tag, value, css = "") {
+  const el = document.createElement(tag);
+  el.className = css;
+  el.textContent = value;
+  return el;
+}
+function metric(label, value) {
+  const el = node("div", "", "metric");
+  el.append(node("small", label), node("b", value));
+  return el;
+}
+function renderQueue() {
+  const term = $("search").value.trim().toLowerCase();
+  const level = $("priority").value;
+  const shown = report.cases.filter(c =>
+    (!level || c.priority === level) &&
+    [c.id, c.host, c.user, c.src, c.target].join(" ").toLowerCase().includes(term));
+  if (!shown.includes(selected)) selected = shown[0];
+  $("queue").replaceChildren();
+  $("total").textContent = shown.length + " / " + report.cases.length;
+  for (const c of shown) {
+    const button = node("button", "", "case");
+    button.setAttribute("aria-pressed", String(c === selected));
+    const row = node("div", "", "meta");
+    row.append(node("span", c.priority.toUpperCase(), "tag " + c.priority), node("span", c.id, "caseid"));
+    button.append(row, node("strong", c.user + " @ " + c.host), node("code", c.src),
+      node("small", decisions.get(c.id)?.verdict || (c.accepted ? "Success after failures" : "Repeated failures")));
+    button.onclick = () => { selected = c; source = "all"; renderQueue(); };
+    $("queue").append(button);
+  }
+  $("review").hidden = !selected;
+  $("empty").hidden = Boolean(selected);
+  if (selected) renderCase(selected);
+}
+function renderCase(c) {
+  $("severity").textContent = c.priority.toUpperCase();
+  $("severity").className = "tag " + c.priority;
+  $("case").textContent = c.id;
+  $("decision").textContent = decisions.get(c.id)?.verdict || "Unreviewed";
+  $("caseTitle").textContent = c.user + " @ " + c.host;
+  $("route").textContent = c.src + " → " + (c.target || "unmapped host") + " · TCP 22";
+  $("finding").textContent = c.accepted
+    ? "A sign-in succeeded " + c.lag + " seconds after the last failure. Verify who used the account and whether the activity was approved."
+    : "No matching sign-in succeeded in this alert window. Check coverage and look for repeat activity before closing.";
+  $("metrics").replaceChildren(metric("Failed sign-ins", c.failures), metric("Accepted sign-ins", c.accepted ? 1 : 0),
+    metric("Matched flows", c.matches));
+  const date = c.timeline[0].time.slice(0,10);
+  $("date").textContent = date + "  ·  UTC";
+  const visible = c.timeline.filter(e => source === "all" || (source === "network") === (e.type === "network"));
+  for (const button of $("switch").children) button.setAttribute("aria-pressed", String(button.dataset.filter === source));
+  $("timeline").replaceChildren();
+  let day = date;
+  for (const e of visible) {
+    if (e.time.slice(0,10) !== day) {
+      day = e.time.slice(0,10);
+      $("timeline").append(node("li", day + " UTC", "pad dim"));
+    }
+    const network = e.type === "network";
+    const label = network ? "Network" : e.type === "failed" ? "Failed" : "Accepted";
+    let detail = network ? "TCP " + e.port + " → 22" + (e.banner ? " · SSH banner #" + e.banner : "")
+      : e.method + " · port " + e.port + (e.invalid ? " · invalid user" : "");
+    const description = node("span", detail, "description");
+    if (e.trigger) description.append(node("b", " · threshold met", "flag"));
+    const line = node("li", "", "event");
+    line.append(node("time", e.time.slice(11,19)), node("i", "", "dot " + e.type),
+      node("span", label, "badge " + e.type), description, node("code", (network ? "Frame " : "Line ") + e.ref));
+    $("timeline").append(line);
+  }
+  $("sourceNote").textContent = !c.target ? "No asset mapping for this host. Network matching is unavailable."
+    : c.after_capture ? "The last selected packet was at " + report.last_packet.slice(0,19).replace("T"," ") + " UTC, before this alert began. Request a later capture."
+    : !c.matches ? "No matching connection in the supplied capture. Check sensor coverage, timestamps and filters."
+    : "Frame references mark the first SYN. Authentication results come from the server log.";
+}
+$("overview").textContent = report.cases.length + " incidents  /  " + report.cases.filter(c=>c.accepted).length + " high priority  /  All times UTC";
+for (const [name, number] of [["SSH sign-ins", report.auth_count], ["Captured frames", report.frame_count], ["Conversations", report.flow_count]]) {
+  const row = node("div", "", "meta");
+  row.append(node("span", name, "dim"), node("span", number, "number"));
+  $("sources").append(row);
+}
+for (const text of [
+  report.rule.threshold + " failures in " + report.rule.window_seconds + " seconds per source IP, server and account. Match the same source IP and port to the server IP on TCP 22 within " + report.lookback + " seconds before each sign-in.",
+  "Capture filters " + JSON.stringify(report.filters) + " · Skipped frames " + JSON.stringify(report.skipped_frames) + " · Rejected log lines " + JSON.stringify(report.rejected_lines),
+  "Log SHA-256 " + report.hashes.auth, "PCAP SHA-256 " + report.hashes.capture
+]) $("provenance").append(node("p", text));
+
+$("search").oninput = $("priority").onchange = () => { source = "all"; renderQueue(); };
+for (const button of $("switch").children) {
+  button.onclick = () => { source = button.dataset.filter; renderCase(selected); };
+}
+$("reviewBtn").onclick = () => {
+  const draft = decisions.get(selected.id);
+  $("modalTitle").textContent = "Decision · " + selected.id;
+  $("guidance").textContent = selected.accepted
+    ? "Suggested action · Escalate for verification. Check the change record, account owner and post-login session activity. Authorization is still unknown."
+    : "Suggested action · Monitor and investigate recurrence. Check for a stale service job or a missing data source.";
+  if (selected.after_capture) $("guidance").textContent += " This alert begins after the last selected packet.";
+  $("verdict").value = draft?.verdict || "";
+  $("notes").value = draft?.notes || "";
+  $("notes").setCustomValidity("");
+  $("modal").showModal();
+};
+$("close").onclick = () => $("modal").close();
+$("notes").oninput = () => $("notes").setCustomValidity("");
+$("handoff").onsubmit = event => {
+  event.preventDefault();
+  const notes = $("notes").value.trim();
+  if (!notes) {
+    $("notes").setCustomValidity("Add your evidence and next check.");
+    $("notes").reportValidity();
+    return;
+  }
+  const record = {verdict: $("verdict").value, notes, reviewed_at: new Date().toISOString()};
+  decisions.set(selected.id, record);
+  if (event.submitter?.id === "export") {
+    const handoff = {decision: record, incident: selected, hashes: report.hashes, rule:report.rule,
+      lookback:report.lookback, filters:report.filters, last_packet:report.last_packet};
+    const blob = new Blob([JSON.stringify(handoff, null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = selected.id + "-handoff.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  }
+  $("modal").close();
+  renderQueue();
+};
+renderQueue();
+</script>
+</body>
+</html>
